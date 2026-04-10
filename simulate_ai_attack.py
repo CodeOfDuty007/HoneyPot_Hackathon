@@ -52,8 +52,11 @@ def simulate_attack():
                 print(output, end="")
                 
         print("\n[*] Sequence complete. The honeypot should be triggered!")
+        time.sleep(2)
         
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print(f"[!] Error: {e}")
     finally:
         client.close()

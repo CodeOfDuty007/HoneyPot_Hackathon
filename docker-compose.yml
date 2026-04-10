@@ -25,9 +25,15 @@ services:
     networks:
       mantis_net:
         ipv4_address: 172.20.0.15
+    environment:
+      # Optional fallback mapping
+      COWRIE_HONEYPOT_BACKEND: proxy
+      COWRIE_PROXY_BACKEND: simple
+      COWRIE_PROXY_HOST: 172.20.0.10
+      COWRIE_PROXY_PORT: 22
     volumes:
-      - ./cowrie/cowrie.cfg:/cowrie/cowrie-git/cowrie.cfg:ro
-      - ./shared_data/cowrie_logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./shared_data/cowrie_logs:/cowrie/cowrie-env/var/log/cowrie
+      - ./cowrie_custom.cfg:/cowrie/cowrie-git/etc/cowrie.cfg
     restart: unless-stopped
 
   backend:
