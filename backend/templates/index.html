@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A.N.T.I.S. Command Center</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="map-bg"></div>
+    
+    <header>
+        <div class="branding">
+            <h1>M.A.N.T.I.S. <span>v2.1</span></h1>
+            <p>Modular Autonomous Network Threat Identification System</p>
+        </div>
+        <div class="controls">
+            <button id="purge-btn">MANUAL PURGE</button>
+            <div id="connection-status" class="status-indicator">📡 Armed</div>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        
+        <!-- Left Column: terminal -->
+        <section class="panel terminal-panel">
+            <div class="panel-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <h3>Target VM / COWRIE PROXY</h3>
+            </div>
+            <div class="terminal-body" id="terminal-out">
+                <div class="scanline"></div>
+                <!-- logs appended here -->
+            </div>
+            <div class="cursor-line"><span class="cursor-blink">_</span></div>
+        </section>
+
+        <!-- Right Column Top: The Gauge -->
+        <section class="panel gauge-panel">
+            <div class="panel-header">
+                <h3>Identity Threat Assessment</h3>
+                <span id="score-display">0%</span>
+            </div>
+            <div class="gauge-container" id="glitch-gauge">
+                <div class="avatar-container">
+                    <div id="avatar" class="human-state"></div>
+                </div>
+                <div class="heuristic-stats">
+                    <p>Heuristic: <span class="highlight">Command-Delay (Δt)</span></p>
+                    <p>Standard Deviation (σ): <span id="std-dev-display">N/A</span> latency</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column Bottom: Adaptive Defense Stream -->
+        <section class="panel defense-panel">
+            <div class="panel-header">
+                <h3>LLM Adaptive Defense Stream</h3>
+                <span class="spinner" id="llm-spinner"></span>
+            </div>
+            <div class="defense-body" id="defense-out">
+                <!-- stream appended here -->
+                <p class="neutral-log">[SYSTEM_READY]: Awaiting Trap Vector Trigger...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/static/js/ui.js"></script>
+    <script src="/static/js/animations.js"></script>
+    <script src="/static/js/socket.js"></script>
+</body>
+</html>
