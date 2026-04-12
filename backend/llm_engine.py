@@ -4,18 +4,18 @@ from openai import OpenAI
 
 def generate_trap_patch(socketio):
     """
-    Calls the OpenAI API using the deepseek-chat model and streams chunks 
+    Calls the Groq API using the Llama 3 model and streams chunks 
     directly to the UI, then performs zero-latency patching on the file system.
     """
-    socketio.emit('defense_stream', {'data': "\n[LLM_ENGINE]: Extracting session logs & identifying breach vectors with DeepSeek V3.2...\n"})
+    socketio.emit('defense_stream', {'data': "\n[LLM_ENGINE]: Extracting session logs & identifying breach vectors with Groq...\n"})
     time.sleep(1.5)
     
     try:
-        api_key = os.environ.get('DEEPSEEK_API_KEY')
+        api_key = os.environ.get('GROQ_API_KEY')
         if not api_key:
-            raise ValueError("DEEPSEEK_API_KEY environment variable is missing")
+            raise ValueError("GROQ_API_KEY environment variable is missing")
             
-        client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
         
         prompt = '''Analyze the provided honeypot interaction where an attacker used 'tar'. The previous trap was bypassed.
 Write a revised, secure bash script called backup.sh that includes:
@@ -26,7 +26,7 @@ Just provide the bash script in your response, no extra text formatting.
 '''
         
         response = client.chat.completions.create(
-            model="deepseek-chat",
+            model="llama3-8b-8192",
             messages=[{"role": "user", "content": prompt}],
             stream=True
         )

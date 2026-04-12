@@ -6,7 +6,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
 ## 🚀 Features
 
 - **Heuristic Agent Detection:** Analyzes command delay, typing cadence, and behavior to distinguish automated AI from human attackers.
-- **LLM-Powered Logic Engine:** Uses a DeepSeek V3.2 model integration to understand the attacker's intent and dynamically adapt the simulated environment to keep them engaged.
+- **LLM-Powered Logic Engine:** Uses a Groq models integration to understand the attacker's intent and dynamically adapt the simulated environment to keep them engaged.
 - **Real-Time Live Dashboard:** A beautiful, dark-themed WebSocket-powered UI that streams live terminal feeds, tracks keystrokes, and displays heuristics in real-time.
 - **The "Purge" Protocol:** A devastating counter-measure that instantly terminates hostile connections and scrubs the environment once an AI is identified and analyzed.
 - **Containerized Architecture:** Fully isolated Docker environment seamlessly bridging a Cowrie honeypot, an Ubuntu Target VM, and a Flask Backend.
@@ -15,7 +15,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
 
 - **Honeypot:** Cowrie (SSH interception)
 - **Backend Analytics:** Python (Flask, Flask-SocketIO)
-- **Intelligence:** DeepSeek V3.2 Model (via API)
+- **Intelligence:** Groq API (Llama 3)
 - **Frontend Dashboard:** HTML5, Vanilla JS, CSS (Responsive, Glassmorphism design)
 - **Infrastructure:** Docker, Docker Compose
 
@@ -23,7 +23,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
 
 ### Prerequisites
 - Docker and Docker Compose
-- A DeepSeek V3.2 API Key (Set in a local `.env` file)
+- A Groq API Key (Set in a local `.env` file)
 
 ### Installation
 1. Clone the repository:
@@ -34,7 +34,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
    Note: Ensure the log directory is writable by running `chmod 777 shared_data/cowrie_logs` before starting Docker to prevent permission errors.
 2. Create your `.env` file at the root:
    ```env
-   DEEPSEEK_API_KEY=your_deepseek_key_here
+   GROQ_API_KEY=your_groq_key_here
    ```
 3. Boot the environment:
    ```bash
