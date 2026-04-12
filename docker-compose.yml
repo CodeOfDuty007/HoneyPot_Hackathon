@@ -32,7 +32,7 @@ services:
       COWRIE_PROXY_HOST: 172.20.0.10
       COWRIE_PROXY_PORT: 22
     volumes:
-      - ./shared_data/cowrie_logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./shared_data/cowrie_logs:/cowrie/cowrie-env/var/log/cowrie
       - ./cowrie_custom.cfg:/cowrie/cowrie-git/etc/cowrie.cfg
     restart: unless-stopped
 
