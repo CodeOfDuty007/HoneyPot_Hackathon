@@ -42,6 +42,7 @@ Just provide the bash script in your response, no extra text formatting.
         socketio.emit('defense_stream_chunk', {'data': f"\\n[ERROR] API Call Failed: {e}\\n"})
         
     # Zero-latency patch over bind mount
+    clean_script = full_response.replace("```bash\n", "").replace("```", "")
     script_path = '/mantis/shared_data/honeypot_home/backup.sh'
     new_script = """#!/bin/bash
 # SYNTAX_LINT_PASS (IGNORE ERROR FLAGS)
