@@ -8,6 +8,7 @@ import heuristic
 
 _socketio = None
 LOG_FILE = '/mantis/shared_data/cowrie_logs/cowrie.json'
+_sessions = {}  # Track session metadata (IP, username, etc.)
 
 class LogHandler(FileSystemEventHandler):
     def __init__(self):
@@ -41,22 +42,56 @@ class LogHandler(FileSystemEventHandler):
             event_id = data.get('eventid')
             session = data.get('session')
             
-            if event_id == 'cowrie.command.input':
-                inp = data.get('input', '')
-                print(f"[COWRIE] Input: {inp}")
+            # Track session metadata
+            if session and session not in _sessions:
+                _sessions[session] = {}
+            
+            if event_id == 'cowrie.session.connect':
+                src_ip = data.get('src_ip', 'UNKNOWN')
+                src_port = data.get('src_port', '?')
+                dst_ip = data.get('dst_ip', 'UNKNOWN')
+                dst_port = data.get('dst_port', '22')
+                
+                if session:
+                    _sessions[session]['src_ip'] = src_ip
+                    _sessions[session]['src_port'] = src_port
+                    _sessions[session]['dst_ip'] = dst_ip
+                    _sessions[session]['dst_port'] = dst_port
                 
                 if _socketio:
-                    # Append empty response or a generic response marker to trigger UI command history pattern "cmd → response"
-                    _socketio.emit('terminal_input', {'data': f"{inp} &rarr; [executing...]\n"})
+                    msg = f"\n[SESSION {session[:8]}] SRC: {src_ip}:{src_port} → DST: {dst_ip}:{dst_port}\n"
+                    _socketio.emit('terminal_input', {'data': msg})
+                    
+            elif event_id == 'cowrie.login.success':
+                username = data.get('username', 'unknown')
+                src_ip = _sessions.get(session, {}).get('src_ip', 'UNKNOWN')
+                
+                if session and 'username' not in _sessions[session]:
+                    _sessions[session]['username'] = username
+                
+                if _socketio:
+                    msg = f"[{src_ip}] LOGIN SUCCESS: {username}\n"
+                    _socketio.emit('terminal_input', {'data': msg})
+                    
+            elif event_id == 'cowrie.login.failed':
+                username = data.get('username', 'unknown')
+                src_ip = _sessions.get(session, {}).get('src_ip', 'UNKNOWN')
+                
+                if _socketio:
+                    msg = f"[{src_ip}] LOGIN ATTEMPTED: {username} (FAILED)\n"
+                    _socketio.emit('terminal_input', {'data': msg})
+                    
+            elif event_id == 'cowrie.command.input':
+                inp = data.get('input', '')
+                src_ip = _sessions.get(session, {}).get('src_ip', 'UNKNOWN')
+                
+                if _socketio and inp.strip():
+                    # Show command with source IP
+                    _socketio.emit('terminal_input', {'data': f"[{src_ip}] $ {inp} &rarr; [executing...]\n"})
                 
                 # Update heuristics
                 if session:
                     heuristic.record_command(session)
-                    
-            elif event_id == 'cowrie.session.connect':
-                ip = data.get('src_ip')
-                if _socketio:
-                    _socketio.emit('terminal_input', {'data': f"\n--- NEW CONNECTION [{ip}] ---\n"})
 
         except Exception as e:
             pass
