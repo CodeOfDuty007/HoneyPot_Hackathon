@@ -60,6 +60,7 @@ class LogHandler(FileSystemEventHandler):
                 
                 if _socketio:
                     msg = f"\n[SESSION {session[:8]}] SRC: {src_ip}:{src_port} → DST: {dst_ip}:{dst_port}\n"
+                    print(f"[TAILER] Emitting connect: {msg.strip()}")
                     _socketio.emit('terminal_input', {'data': msg})
                     
             elif event_id == 'cowrie.login.success':
@@ -71,6 +72,7 @@ class LogHandler(FileSystemEventHandler):
                 
                 if _socketio:
                     msg = f"[{src_ip}] LOGIN SUCCESS: {username}\n"
+                    print(f"[TAILER] Emitting login success: {msg.strip()}")
                     _socketio.emit('terminal_input', {'data': msg})
                     
             elif event_id == 'cowrie.login.failed':
@@ -79,6 +81,7 @@ class LogHandler(FileSystemEventHandler):
                 
                 if _socketio:
                     msg = f"[{src_ip}] LOGIN ATTEMPTED: {username} (FAILED)\n"
+                    print(f"[TAILER] Emitting login failed: {msg.strip()}")
                     _socketio.emit('terminal_input', {'data': msg})
                     
             elif event_id == 'cowrie.command.input':
@@ -87,7 +90,9 @@ class LogHandler(FileSystemEventHandler):
                 
                 if _socketio and inp.strip():
                     # Show command with source IP
-                    _socketio.emit('terminal_input', {'data': f"[{src_ip}] $ {inp} &rarr; [executing...]\n"})
+                    msg = f"[{src_ip}] $ {inp} &rarr; [executing...]\n"
+                    print(f"[TAILER] Emitting command: {msg.strip()}")
+                    _socketio.emit('terminal_input', {'data': msg})
                 
                 # Update heuristics
                 if session:
@@ -108,15 +113,17 @@ def start_tailing():
         
     # Wait for the actual file
     while not os.path.exists(LOG_FILE):
+        print(f"[TAILER] Waiting for {LOG_FILE}...")
         time.sleep(2)
         
+    print(f"[TAILER] Found {LOG_FILE}")
     event_handler = LogHandler()
     event_handler._process_new_lines()
 
     observer = Observer()
     observer.schedule(event_handler, path=os.path.dirname(LOG_FILE), recursive=False)
     observer.start()
-    print(f"Started watchdog tailing on {LOG_FILE}")
+    print(f"[TAILER] Started watchdog tailing on {LOG_FILE}")
     try:
         while True:
             time.sleep(1)
