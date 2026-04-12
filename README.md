@@ -6,7 +6,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
 ## 🚀 Features
 
 - **Heuristic Agent Detection:** Analyzes command delay, typing cadence, and behavior to distinguish automated AI from human attackers.
-- **LLM-Powered Logic Engine:** Uses an OpenAI integration to understand the attacker's intent and dynamically adapt the simulated environment to keep them engaged.
+- **LLM-Powered Logic Engine:** Uses a Gemma 2 2B model integration to understand the attacker's intent and dynamically adapt the simulated environment to keep them engaged.
 - **Real-Time Live Dashboard:** A beautiful, dark-themed WebSocket-powered UI that streams live terminal feeds, tracks keystrokes, and displays heuristics in real-time.
 - **The "Purge" Protocol:** A devastating counter-measure that instantly terminates hostile connections and scrubs the environment once an AI is identified and analyzed.
 - **Containerized Architecture:** Fully isolated Docker environment seamlessly bridging a Cowrie honeypot, an Ubuntu Target VM, and a Flask Backend.
@@ -15,7 +15,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
 
 - **Honeypot:** Cowrie (SSH interception)
 - **Backend Analytics:** Python (Flask, Flask-SocketIO)
-- **Intelligence:** OpenAI GPT Models (via LangChain/raw API)
+- **Intelligence:** Gemma 2 2B Model (via API)
 - **Frontend Dashboard:** HTML5, Vanilla JS, CSS (Responsive, Glassmorphism design)
 - **Infrastructure:** Docker, Docker Compose
 
@@ -23,7 +23,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
 
 ### Prerequisites
 - Docker and Docker Compose
-- An OpenAI API Key (Set in a local `.env` file)
+- A Gemma 2 2B API Key (Set in a local `.env` file)
 
 ### Installation
 1. Clone the repository:
@@ -33,7 +33,7 @@ M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built
    ```
 2. Create your `.env` file at the root:
    ```env
-   OPENAI_API_KEY=your_key_here
+   API_KEY=your_key_here
    ```
 3. Boot the environment:
    ```bash
