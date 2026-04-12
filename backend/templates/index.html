@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A.N.T.I.S. — Threat Command Center</title>
+    <meta name="description" content="M.A.N.T.I.S. Modular Autonomous Network Threat Identification System — Real-time cybersecurity honeypot monitoring dashboard">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.js"></script>
+</head>
+<body>
+
+    <!-- ═══ TOP NAVBAR ═══ -->
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">M.A.N.T.I.S.</span>
+            <span class="logo-sub">v2.1</span>
+        </div>
+        <div class="navbar-tabs">
+            <button class="tab active" id="tab-threat">THREAT INTEL</button>
+            <button class="tab" id="tab-logs">SYSTEM LOGS</button>
+            <button class="tab" id="tab-nodes">NODE MAP</button>
+        </div>
+        <div class="navbar-right">
+            <div class="session-timer">
+                SESSION <span class="timer-value" id="session-timer">00:00:00</span>
+            </div>
+            <div id="connection-status">STANDBY</div>
+            <button id="purge-btn">MANUAL PURGE</button>
+        </div>
+    </nav>
+
+    <!-- ═══ ALERT BANNER (full width, hidden by default) ═══ -->
+    <div class="alert-banner" id="alert-banner">
+        <span class="alert-icon">⚠</span>
+        <span id="alert-text">CRITICAL ALERT: Anomalous command pattern detected — automated response engaged</span>
+        <button class="alert-dismiss" id="alert-dismiss">✕</button>
+    </div>
+
+    <!-- ═══ BODY: SIDEBAR + CONTENT ═══ -->
+    <div class="app-body">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-user">
+                <div class="user-label">OPERATOR</div>
+                <div class="user-name">SYS_ADMIN</div>
+                <div class="user-role">ROOT ACCESS</div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active"><span class="nav-icon">⊡</span> THREAT_INTEL</a></li>
+                <li><a href="#"><span class="nav-icon">≡</span> SYSTEM_LOGS</a></li>
+                <li><a href="#"><span class="nav-icon">◎</span> NODE_MGD</a></li>
+                <li><a href="#"><span class="nav-icon">▤</span> ARCHIVE</a></li>
+                <li><a href="#"><span class="nav-icon">⚙</span> SETTINGS</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-avatar">◇</div>
+                <div class="sidebar-status">
+                    <span class="online-dot"></span>ONLINE
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT GRID -->
+        <main class="content">
+
+            <!-- CENTER-TOP: SSH Live Feed -->
+            <section class="panel terminal-panel">
+                <div class="panel-bar">
+                    <span class="panel-title"><span class="prompt">&gt;</span> SSH-LIVE-FEED.01</span>
+                    <span class="panel-badge live">● LIVE</span>
+                </div>
+                <div id="terminal-out">
+                    <!-- lines appended as <span> children by ui.js -->
+                </div>
+            </section>
+
+            <!-- CENTER-BOTTOM: Command History -->
+            <section class="panel history-panel">
+                <div class="panel-bar">
+                    <span class="panel-title"><span class="prompt">&gt;</span> COMMAND_HISTORY.LOG</span>
+                    <span class="panel-badge">BUFFER</span>
+                </div>
+                <div class="cmd-table-wrap">
+                    <table class="cmd-table" id="cmd-history-table">
+                        <thead>
+                            <tr>
+                                <th>TIMESTAMP</th>
+                                <th>COMMAND</th>
+                                <th>RESPONSE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cmd-history-body">
+                            <!-- rows populated by ui.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RIGHT-TOP: Threat Gauge -->
+            <section class="panel gauge-panel" id="gauge-panel">
+                <div class="panel-bar">
+                    <span class="panel-title"><span class="prompt">&gt;</span> THREAT_INDEX_ANALYSIS</span>
+                    <span class="panel-badge">HEURISTIC</span>
+                </div>
+                <div class="gauge-body">
+                    <div class="gauge-label-top">AI CONFIDENCE INDEX</div>
+                    <div class="score-wrapper">
+                        <span id="score-display">0</span>
+                    </div>
+                    <div id="avatar" class="human-state"></div>
+                    <div class="gauge-stat">
+                        σ DEVIATION &nbsp;<span class="val" id="std-dev-display">N/A</span>
+                    </div>
+                    <div class="gauge-stat">HEURISTIC: COMMAND-DELAY (Δt)</div>
+                    <div class="threat-bar-wrap">
+                        <div class="threat-bar-fill" id="threat-bar"></div>
+                    </div>
+                    <div class="threat-bar-labels">
+                        <span>0</span><span>50</span><span>100</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT-BOTTOM: LLM Engine -->
+            <section class="panel defense-panel">
+                <div class="panel-bar">
+                    <span class="panel-title"><span class="prompt">&gt;</span> [LLM_ENGINE]</span>
+                    <span class="panel-badge">STREAM</span>
+                </div>
+                <div id="defense-out">
+                    <span class="system-ready-msg">&gt;&gt; INITIALIZING...</span>
+                    <span class="system-ready-msg">&gt;&gt; ENGINE: awaiting trap vector trigger</span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts: ui → animations → socket (socket.js untouched) -->
+    <script src="/static/js/ui.js"></script>
+    <script src="/static/js/animations.js"></script>
+    <script src="/static/js/socket.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+services:
+  target_vm:
+    build: 
+      context: ./target_vm
+    hostname: target-vm
+    privileged: false
+    networks:
+      mantis_net:
+        ipv4_address: 172.40.0.10
+    volumes:
+      - ./shared_data/honeypot_home:/home/hacker
+    # Cowrie requires the target VM to run an SSH daemon. 
+    # Port 22 is exposed to the local docker network only.
+
+  cowrie:
+    image: cowrie/cowrie:latest
+    depends_on:
+      - target_vm
+    ports:
+      - "2222:2222"
+    networks:
+      mantis_net:
+        ipv4_address: 172.40.0.15
+    environment:
+      # Optional fallback mapping
+      COWRIE_HONEYPOT_BACKEND: proxy
+      COWRIE_PROXY_BACKEND: simple
+      COWRIE_PROXY_HOST: 172.40.0.10
+      COWRIE_PROXY_PORT: 22
+    volumes:
+      - ./shared_data/cowrie_logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./cowrie_custom.cfg:/cowrie/cowrie-git/etc/cowrie.cfg
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      - target_vm
+      - cowrie
+    ports:
+      - "5001:5001"
+    networks:
+      mantis_net:
+        ipv4_address: 172.40.0.5
+    volumes:
+      # Mount the shared honeypot directory so Python can overwrite it instantly
+      - ./shared_data/honeypot_home:/mantis/shared_data/honeypot_home
+      # Mount the cowrie logs so Python can tail them via watchdog
+      - ./shared_data/cowrie_logs:/mantis/shared_data/cowrie_logs
+      # Mount the docker socket so the backend can issue the 'purge' restart command
+      - /var/run/docker.sock:/var/run/docker.sock
+    env_file:
+      - .env
+    restart: on-failure
+
+networks:
+  mantis_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.40.0.0/24

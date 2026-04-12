@@ -1,0 +1,10 @@
+.env
+backend/.venv
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+backend/mantis.db
+shared_data/*
+!shared_data/.gitkeep
+venv/
