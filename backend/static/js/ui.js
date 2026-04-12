@@ -1,5 +1,5 @@
 // ============================================================
-// ui.js — M.A.N.T.I.S. Neo-Brutalist UI Helpers
+// ui.js — M.A.N.T.I.S. Dark Terminal UI Helpers
 // Exposes: window.ui.appendTerminal(html)
 //          window.ui.appendDefense(html)
 //          window.ui.clearUI()
@@ -8,67 +8,104 @@
 (function () {
     'use strict';
 
-    const terminalOut = document.getElementById('terminal-out');
-    const defenseOut  = document.getElementById('defense-out');
+    const terminalOut  = document.getElementById('terminal-out');
+    const defenseOut   = document.getElementById('defense-out');
+    const historyBody  = document.getElementById('cmd-history-body');
 
-    let terminalLineCount = 0;
-
-    // ── appendTerminal — drop-bounce + stagger ───────────────
+    // ── appendTerminal — fast fade-in like a real terminal ───
     function appendTerminal(htmlText) {
         const span = document.createElement('span');
         span.innerHTML = htmlText;
-
-        // Stagger delay based on line count burst (resets after 200ms idle)
-        terminalLineCount++;
-        const stagger = Math.min(terminalLineCount * 30, 300);
-        span.style.animationDelay = stagger + 'ms';
-
-        // Also add slide-in-left for command history feel
-        span.style.animation = `dropBounce 0.4s cubic-bezier(0.34,1.56,0.64,1) ${stagger}ms forwards,
-                                slideInLeft 0.3s ease-out ${stagger}ms forwards`;
-
+        // animation is handled by CSS: termFadeIn 0.12s
         terminalOut.appendChild(span);
         terminalOut.scrollTop = terminalOut.scrollHeight;
 
-        // Reset stagger counter after idle  
-        clearTimeout(appendTerminal._resetTimer);
-        appendTerminal._resetTimer = setTimeout(() => { terminalLineCount = 0; }, 200);
+        // Also populate command history table from structured data
+        parseToHistory(htmlText);
     }
 
-    // ── appendDefense — typewriter with blinking cursor ▊ ────
+    // ── Parse terminal output into command history rows ──────
+    function parseToHistory(htmlText) {
+        if (!historyBody) return;
+
+        // Create temp element to extract text
+        const tmp = document.createElement('div');
+        tmp.innerHTML = htmlText;
+        const text = (tmp.textContent || '').trim();
+        if (!text) return;
+
+        const now = new Date();
+        const ts = [
+            String(now.getHours()).padStart(2, '0'),
+            String(now.getMinutes()).padStart(2, '0'),
+            String(now.getSeconds()).padStart(2, '0')
+        ].join(':') + '.' + String(now.getMilliseconds()).padStart(3, '0');
+
+        // Try to split "command → response" patterns, else use full text
+        let cmd = text;
+        let res = '—';
+        const arrowIdx = text.indexOf('→');
+        const colonIdx = text.indexOf(':');
+        if (arrowIdx > 0) {
+            cmd = text.substring(0, arrowIdx).trim();
+            res = text.substring(arrowIdx + 1).trim();
+        } else if (colonIdx > 0 && colonIdx < 30) {
+            cmd = text.substring(0, colonIdx).trim();
+            res = text.substring(colonIdx + 1).trim();
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="col-ts">${ts}</td><td class="col-cmd">${escapeHtml(cmd)}</td><td class="col-res">${escapeHtml(res)}</td>`;
+        historyBody.appendChild(tr);
+
+        // Keep table scrolled to bottom
+        const wrap = historyBody.closest('.cmd-table-wrap');
+        if (wrap) wrap.scrollTop = wrap.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    // ── appendDefense — character-by-character typewriter ─────
+    // Raw terminal stdout style: flat, left-aligned, no formatting
     function appendDefense(htmlText) {
         const span = document.createElement('span');
         span.style.display = 'block';
         defenseOut.appendChild(span);
 
-        // Strip HTML for typewriter effect, preserve raw text
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = htmlText;
-        const rawText = tempDiv.textContent || tempDiv.innerText || '';
+        // Strip HTML — we want raw text only for the LLM engine stdout style
+        const tmp = document.createElement('div');
+        tmp.innerHTML = htmlText;
+        const rawText = tmp.textContent || tmp.innerText || '';
 
-        // Blinking cursor element
+        // Prepend >> prefix if not already present for raw stdout look
+        const displayText = rawText.startsWith('>>') || rawText.startsWith('[')
+            ? rawText
+            : '>> ' + rawText;
+
+        // Blinking cursor ▊
         const cursor = document.createElement('span');
         cursor.className = 'typing-cursor';
         cursor.textContent = '▊';
         span.appendChild(cursor);
 
         let i = 0;
-        const speed = 12; // ms per char
+        const speed = 30; // 30ms per char as specified
 
         function typeChar() {
-            if (i < rawText.length) {
-                // Insert character before cursor
-                cursor.before(document.createTextNode(rawText[i]));
+            if (i < displayText.length) {
+                cursor.before(document.createTextNode(displayText[i]));
                 i++;
                 defenseOut.scrollTop = defenseOut.scrollHeight;
                 setTimeout(typeChar, speed);
             } else {
-                // Typing done — remove cursor after a beat
+                // Remove cursor after typing completes
                 setTimeout(() => {
                     cursor.remove();
-                    // Re-set innerHTML with original formatting once typed out
-                    span.innerHTML = htmlText;
-                }, 400);
+                }, 500);
             }
         }
 
@@ -79,8 +116,11 @@
     // ── clearUI ──────────────────────────────────────────────
     function clearUI() {
         terminalOut.innerHTML = '';
-        defenseOut.innerHTML = '<span class="system-ready-msg">[SYSTEM_READY]: Awaiting trap vector trigger...</span>';
-        terminalLineCount = 0;
+        defenseOut.innerHTML = '<span class="system-ready-msg">&gt;&gt; INITIALIZING...</span><span class="system-ready-msg">&gt;&gt; ENGINE: awaiting trap vector trigger</span>';
+
+        if (historyBody) {
+            historyBody.innerHTML = '';
+        }
     }
 
     // ── Expose on window ─────────────────────────────────────
