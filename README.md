@@ -1,55 +1,27 @@
-# M.A.N.T.I.S Honeypot 🪲
-_Malicious Agent Neutralization via Traps & Interactive Shells_
+# M.A.N.T.I.S.
 
-M.A.N.T.I.S is a "cyber-premium", high-performance honeypot infrastructure built specifically to attract, detect, and neutralize autonomous AI attackers and malicious agents.
+![An observation display with a timeline, a highlighted event and a session trace](docs/monitor.svg)
 
-## 🚀 Features
+**Malicious Agent Neutralization via Traps & Interactive Shells**
 
-- **Heuristic Agent Detection:** Analyzes command delay, typing cadence, and behavior to distinguish automated AI from human attackers.
-- **LLM-Powered Logic Engine:** Uses an OpenAI integration to understand the attacker's intent and dynamically adapt the simulated environment to keep them engaged.
-- **Real-Time Live Dashboard:** A beautiful, dark-themed WebSocket-powered UI that streams live terminal feeds, tracks keystrokes, and displays heuristics in real-time.
-- **The "Purge" Protocol:** A devastating counter-measure that instantly terminates hostile connections and scrubs the environment once an AI is identified and analyzed.
-- **Containerized Architecture:** Fully isolated Docker environment seamlessly bridging a Cowrie honeypot, an Ubuntu Target VM, and a Flask Backend.
+A hackathon prototype for observing activity in a controlled honeypot. The dashboard brings session events, timing and heuristic alerts into one view so a defender can examine what happened and when.
 
-## 🛠️ Tech Stack
+[Dashboard layout](backend/templates/index.html) · [Interface design](docs/frontend_design.md) · [Backend architecture](docs/backend_architecture.md)
 
-- **Honeypot:** Cowrie (SSH interception)
-- **Backend Analytics:** Python (Flask, Flask-SocketIO)
-- **Intelligence:** OpenAI GPT Models (via LangChain/raw API)
-- **Frontend Dashboard:** HTML5, Vanilla JS, CSS (Responsive, Glassmorphism design)
-- **Infrastructure:** Docker, Docker Compose
+## Read the dashboard
 
-## 🚦 Getting Started
+| View | Question it helps answer |
+| --- | --- |
+| Session timeline | In what order did the events occur? |
+| Activity stream | What did the sensor record during the session? |
+| Timing and alerts | Which intervals or patterns deserve a closer look? |
 
-### Prerequisites
-- Docker and Docker Compose
-- An OpenAI API Key (Set in a local `.env` file)
+A timing pattern alone cannot identify an actor or establish intent. Review the sequence of events alongside the alert before drawing conclusions. Network delay, pasted input and assistive tools can all affect cadence.
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/CodeOfDuty007/HoneyPot_Hackathon.git
-   cd HoneyPot_Hackathon
-   ```
-2. Create your `.env` file at the root:
-   ```env
-   OPENAI_API_KEY=your_key_here
-   ```
-3. Boot the environment:
-   ```bash
-   docker-compose up --build
-   ```
+## Project structure
 
-### Running the Live Attack Simulation
-To test the detection heuristics in a live demo environment, we've included an automated agent spoofer:
-```bash
-# In a new terminal, run:
-python3 simulate_ai_attack.py
-```
-*Head over to `http://localhost:5000` to watch the attack happen live!*
+The [backend](backend/) uses Flask and Socket.IO to deliver observations to a browser. The [HTML template](backend/templates/index.html), [styles](backend/static/css/) and [JavaScript](backend/static/js/) make up the interface. The [design documents](docs/) describe the components and their responsibilities.
 
-## 📁 System Architecture
-See our documentation for more design details:
-- [Backend Architecture](docs/backend_architecture.md)
-- [Heuristics and AI Flow](docs/ai_flow_instructions.md)
-- [Frontend Design](docs/frontend_design.md)
+## Scope and privacy
+
+This is a demonstration for an isolated, authorized lab. Keep it separate from production systems and real user traffic. Session records can contain personal data and credentials. Use fictional examples in demos, restrict access to logs and remove identifying details before sharing screenshots.

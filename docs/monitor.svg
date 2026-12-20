@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="248" viewBox="0 0 1120 248" role="img" aria-labelledby="title" fill="none">
+<title id="title">A session trace with an event to review</title>
+<defs>
+  <linearGradient id="bg" x1="0%" x2="100%" y1="10%" y2="85%"><stop stop-color="#0d1e35"/><stop offset="56%" stop-color="#143444"/><stop offset="100%" stop-color="#112537"/></linearGradient>
+  <clipPath id="edge"><rect width="1120" height="248" rx="24"/></clipPath>
+</defs>
+<style>
+.tone{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scaleY(.8)}50%{transform:scaleY(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#edge)">
+<rect x="0" y="0" width="1120" height="248" rx="0" fill="url(#bg)" />
+<path d="M0 125H1120" stroke="#305767" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 12"/><g transform="translate(259 125) rotate(0) scale(1)"><circle cx="0" cy="0" r="30" fill="none" stroke="#429389" stroke-width="2" /><circle cx="0" cy="0" r="59" fill="none" stroke="#429389" stroke-width="2" /><circle cx="0" cy="0" r="88" fill="none" stroke="#429389" stroke-width="2" /><path d="M0 -99V99M-98 0H98" stroke="#52888d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 0 L-10 -87A88 88 0 0 1 73 -49Z" fill="#67ceba" opacity=".21"/><path d="M0 0L73 -49" stroke="#7be1cb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="30" cy="-39" r="6" fill="#ffce63" /><circle cx="-37" cy="19" r="5" fill="#7be1cb" /><circle cx="54" cy="24" r="4" fill="#ff8a70" /></g><g transform="translate(664 124) rotate(0) scale(1)"><rect x="-228" y="-70" width="456" height="140" rx="16" fill="#0d2436" stroke="#468980" stroke-width="2" stroke-linejoin="round"/><path d="M-202 -42h407" stroke="#22545b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-202 -21h407" stroke="#22545b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-202 0h407" stroke="#22545b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-202 21h407" stroke="#22545b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-202 42h407" stroke="#22545b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M-202 11H-168L-156 -5L-139 25L-125 11H-49L-28 -44L-10 38L14 -9L27 11H86L103 -10L114 11H205" stroke="#7be1cb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-28" cy="-44" r="9" fill="#ff8a70" stroke="#fff2c7" stroke-width="3" stroke-linejoin="round"/></g><circle cx="936" cy="124" r="5" fill="#7be1cb" /><circle cx="955" cy="124" r="5" fill="#7be1cb" /><circle cx="974" cy="124" r="5" fill="#7be1cb" /><circle cx="993" cy="124" r="3" fill="#496771" /><circle cx="1012" cy="124" r="3" fill="#496771" />
+</g>
+</svg>
